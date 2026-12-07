@@ -10,7 +10,7 @@ class VentilationDummy:
     def __init__(self, ventilation_dto, report_status, update_interval=5):
         self.ventilation_dto = ventilation_dto
 
-        self.mode = "auto"
+        self.mode = "automatic"
         self.level = self.ventilation_dto.min_level
         self.remaining_time = None
         self._expiry = None
@@ -45,7 +45,7 @@ class VentilationDummy:
 
     def set_auto(self):
         with self.lock:
-            self.mode = "auto"
+            self.mode = "automatic"
 
     def set_manual(self, level, timer):
         with self.lock:
@@ -54,7 +54,7 @@ class VentilationDummy:
             self._expiry = time.time() + timer
 
     def update(self):
-        if self.mode == "auto":
+        if self.mode == "automatic":
             new_remaining_time = None
             new_expiry = None
             new_mode = self.mode
@@ -71,7 +71,7 @@ class VentilationDummy:
                 new_mode = self.mode
             else:
                 new_expiry = None
-                new_mode = "auto"
+                new_mode = "automatic"
             new_level = self.level
         changed = (
             self.remaining_time != new_remaining_time
