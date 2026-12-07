@@ -34,7 +34,7 @@ class Dummy(OMPluginBase):
     """
 
     name = "Dummy"
-    version = "2.3.4"
+    version = "2.3.5"
     interfaces = [("config", "1.0")]
     default_config = {
         "sensors": [],
